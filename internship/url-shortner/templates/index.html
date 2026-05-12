@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Quick URL </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="theme-toggle">
+
+    <button onclick="toggleTheme()">
+        🌙 Toggle Theme
+    </button>
+
+</div>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>🔗 URL Shortener</h1>
+
+        <p class="subtitle">
+            Advanced Flask URL Shortener Project
+        </p>
+
+        <form action="/shorten" method="POST">
+
+            <input
+                type="text"
+                name="long_url"
+                placeholder="Enter Long URL"
+                required>
+
+            <input
+                type="text"
+                name="custom_code"
+                placeholder="Custom Alias (optional)">
+
+            <button type="submit">
+                Shorten URL
+            </button>
+
+        </form>
+
+        {% if urls %}
+
+        <div class="result-box">
+
+            <h3>Your URL Link :</h3>
+
+            <a href="{{ request.host_url }}{{ urls[0][1] }}"
+               target="_blank">
+
+               {{ request.host_url }}{{ urls[0][1] }}
+
+            </a>
+
+        </div>
+
+        {% endif %}
+
+        <div class="history">
+
+            <h2>URL History</h2>
+
+            <table>
+
+                <tr>
+                    <th>Short URL</th>
+                    <th>Delete</th>
+                </tr>
+
+                {% for url in urls %}
+
+                <tr>
+
+                    <td>
+
+                        <a href="{{ request.host_url }}{{ url[1] }}"
+                           target="_blank">
+
+                           {{ request.host_url }}{{ url[1] }}
+
+                        </a>
+
+                    </td>
+
+                    <td>
+
+                        <a href="/delete/{{ url[0] }}">
+                            ❌
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+        <div class="footer">
+            Built with Flask + SQLite 🚀
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function toggleTheme() {
+
+    document.body.classList.toggle('dark');
+}
+
+</script>
+
+</body>
+</html>
